@@ -1,0 +1,257 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background: linear-gradient(#c43838, #ffffff);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.inicial {
+    display: flex;
+    justify-content: center;
+    padding: 30px 0;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    margin-bottom: 30px;
+    border-radius: 0 0 20px 20px;
+}
+.logo {
+    width: 200px;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+.titulo {
+    text-align: center;
+    padding: 25px 40px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #FFDFFE, #e6c6e5);
+    margin: 40px 0 30px 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #333;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border: 3px solid rgba(255,255,255,0.8);
+    position: relative;
+    overflow: hidden;
+}
+.titulo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s ease;
+}
+.titulo:hover::before {
+    left: 100%;
+}
+.nd {
+    width: 100%;
+    height: 600px;
+    overflow: hidden;
+    border-radius: 20px;
+    margin: 30px 0;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+    transition: transform 0.3s ease;
+}
+.nd:hover {
+    transform: translateY(-5px);
+}
+.labu {
+    width: 200vh;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+.destaque1 {
+    display: flex;
+    gap: 25px;
+    margin: 40px 0;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+.medico {
+    width: 750px;
+    height: 450px;
+    transition: transform 0.5s ease;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    object-fit: cover;
+}
+.destaque2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    flex: 1;
+}
+.menina, .cachorro {
+    width: 100%;
+    height: 217px;
+    transition: transform 0.5s ease;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    object-fit: cover;
+}
+.infos {
+    display: flex;
+    gap: 25px;
+    padding: 30px;
+    margin: 30px 0;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+.not {
+    width: 100%;
+    height: 275px;
+    border-radius: 15px;
+    flex: 1;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+.not:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+.crianca, .doce, .heranca, .bolinho,
+.xandao, .cafe, .torta, .nicolas,
+.popo, .maionese, .cris, .bolsonaro {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+    border-radius: 15px;
+    object-fit: cover;
+}
+.medico:hover,
+.menina:hover,
+.cachorro:hover {
+    transform: scale(1.05);
+}
+.crianca:hover,
+.doce:hover,
+.heranca:hover,
+.bolinho:hover,
+.xandao:hover,
+.cafe:hover,
+.torta:hover,
+.nicolas:hover,
+.popo:hover,
+.maionese:hover,
+.cris:hover,
+.bolsonaro:hover {
+    transform: scale(1.08);
+}
+a {
+    text-decoration: none;
+    color: #02FF04;
+    display: block;
+}
+a:hover {
+    color: rgb(131, 39, 39);
+}
+button {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    display: block;
+}
+button a {
+    display: block;
+}
+footer {
+    text-align: center;
+    padding: 40px 0;
+    margin-top: 50px;
+    background: rgba(187, 81, 81, 0.9);
+    color: white;
+    border-radius: 20px 20px 0 0;
+}
+.nd, .destaque1 > a, .destaque2 a, .not {
+    position: relative;
+    overflow: hidden;
+}
+.nome-foto {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    color: white;
+    padding: 20px 15px 15px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    transition: opacity 0.3s ease;
+    border-radius: 0 0 15px 15px;
+}
+.nd:hover .nome-foto,
+.destaque1 > a:hover .nome-foto,
+.destaque2 a:hover .nome-foto,
+.not:hover .nome-foto {
+    opacity: 1;
+}
+.nd .nome-foto {
+    opacity: 1;
+    background: rgba(0,0,0,0.8);
+    font-size: 20px;
+    padding: 30px 20px 20px;
+}
+.destaque2 .nome-foto,
+.not .nome-foto {
+    font-size: 14px;
+    padding: 15px 10px 10px;
+}
+@media (max-width: 768px) {
+  .container{
+  padding: 0 15px;
+} 
+.destaque1 {
+ flex-direction: column;
+ padding: 20px;
+} 
+.medico {
+  width: 100%;
+  height: 300px;
+ }
+.infos {
+flex-direction: column;
+padding: 20px;
+}  
+.not {
+  height: 200px;
+}
+.titulo {
+ font-size: 1.8rem;
+padding: 20px 30px;
+margin: 30px 0 20px 0;
+ }
+}
+.botao-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #bb5151, #a04242);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(187, 81, 81, 0.3);
+        }

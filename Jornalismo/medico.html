@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pagina noticia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(#bb5151, #ffffff);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .inicial {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        .logo {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        .noticia-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+        .cabecalho-noticia {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FFDFFE;
+        }
+        .fonte-tempo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .fonte {
+            font-weight: bold;
+            color: #bb5151;
+        }
+        .titulo-principal {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .subtitulo {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+        .imagem-destaque {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .imagem-destaque img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .legenda-imagem {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .conteudo-noticia {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        .conteudo-noticia p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .destaque-texto {
+            background: linear-gradient(135deg, #FFDFFE, #e6c6e5);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #bb5151;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .galeria-noticia {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .foto-galeria {
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .foto-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .foto-galeria:hover img {
+            transform: scale(1.05);
+        }
+        .botao-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #bb5151, #a04242);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(187, 81, 81, 0.3);
+        }
+        .botao-voltar:hover {
+            transform: translateY(-3px);
+            color: white;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+            background: rgba(187, 81, 81, 0.9);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .noticia-container {
+                padding: 25px;
+            }
+            
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            
+            .imagem-destaque {
+                height: 300px;
+            }
+            
+            .galeria-noticia {
+                grid-template-columns: 1fr;
+            }
+            
+            .foto-galeria {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+       
+        <div class="inicial">
+            <a href="index.html">
+                <img src="Imagens\fn.png" alt="FN Jornal" class="logo">
+            </a>
+        </div>
+
+        <div class="noticia-container">
+            
+            <div class="cabecalho-noticia">
+                <div class="fonte-tempo">
+                    <span class="fonte">FN Jornal</span>
+                    <span>•</span>
+                    <span class="tempo">3 de Outubro, 2025</span>
+                    <span>•</span>
+                    <span class="categoria">Mundo</span>
+                </div>
+                <h1 class="titulo-principal">
+                    Doenças perigosas que voltaram com tudo após a pandemia
+                </h1>
+                <h2 class="subtitulo">
+                   Enquanto o mundo estava preocupado em 2020 e 2021 com a Covid-19, muitas outras doenças ficaram em segundo plano.
+                </h2>
+            </div>
+
+            <div class="imagem-destaque">
+                <img src="Imagens\doenca2.jpg">
+                <div class="legenda-imagem">crianças não deveriam fazer, mas são normais hoje em dia</div>
+            </div>
+
+            <div class="conteudo-noticia">
+                <p>
+                    Enquanto o mundo estava preocupado em 2020 e 2021 com a Covid-19, muitas outras doenças ficaram em segundo plano.<br>
+                    Com o contato de pessoa a pessoa severamente restrito, a oportunidade de transmitir uma infecção foi reduzida e não houve (felizmente) nenhum grande surto além do coronavírus que abalou o sistema de saúde global.<br>
+                    Mas 2022, por outro lado, foi marcado pelo surto de novas doenças, como a mpox (anteriormente conhecida como "varíola dos macacos"), bem como o ressurgimento do sarampo e poliomielite em lugares onde pensávamos que estavam ultrapassados.<br>
+                    Embora alguns desses surtos tenham durado pouco, os especialistas acreditam que muitas das enfermidades que vimos ressurgir em 2022 e 2023 estejam se fortalecendo em 2025.<br>
+                    Um exemplo disso é a própria poliomielite, que voltou a preocupar o mundo.
+                </p>
+
+                <p>
+                 <h1>Poliomielite</h1><br>
+                 O uso de vacinas contra a poliomielite quase erradicou a doença em todo o mundo, mas dois países endêmicos permanecem: Paquistão e Afeganistão.<br>
+                A poliomielite também ressurgiu na Faixa de Gaza após 25 anos, forçando as Nações Unidas e as autoridades de saúde locais a lançar uma campanha de vacinação no meio do conflito.<br>
+                Desde o início do conflito Israel-Hamas em 2023, a cobertura da vacina contra a poliomielite em Gaza caiu para pouco mais de 80%
+                </p>
+
+                <p>
+                    As pessoas infectadas com o vírus da poliomielite correm o risco de paralisia.<br>
+                    Na verdade, a doença costumava incapacitar centenas de milhares de crianças por ano no início do século XX. Desde o lançamento global de uma vacina contra a poliomielite, no entanto, o vírus tem circulado apenas no Paquistão e no Afeganistão.<br>
+                    Tudo isso mudou em 2022, quando a poliomielite ressurgiu no Reino Unido e nos Estados Unidos.
+                </p>
+
+                <p>
+                    Essa foi a primeira doença grave a voltar e ela ressurgiu em 2022.<br>
+                    A poliomielite é uma infecção grave que se espalha ao entrar em contato com as fezes de uma pessoa infectada, por exemplo, não lavando as mãos adequadamente e colocando-as na boca.<br>
+                    Também pode ser transmitida pelo consumo de água ou alimentos contaminados.
+                </p>
+
+                <p>
+                    De acordo com Oliver Rosenbauer, oficial de comunicações da Iniciativa Global de Erradicação da Pólio da Organização Mundial da Saúde (OMS), a maneira mais eficaz de acabar com a pólio é por meio da vacinação.<br>
+                    "Se não conseguirmos erradicar a poliomielite, ela não ficará no Paquistão, no Afeganistão - ela sempre sairá".
+                </p>
+
+                <div class="destaque-texto">
+                    <h1>Sarampo</h1><br><p>
+                    Um dos vírus mais contagiosos que as crianças podem contrair, o sarampo também está aumentando. Em Ohio (EUA), 82 casos de sarampo foram registrados em 2022 e, embora nenhuma dessas infecções tenha sido fatal, quase metade dos pacientes afetados (32) foram hospitalizados.<br>
+                    Também em Minnesota (EUA), foram detectadas 22 infecções por sarampo, após três anos sem casos.
+                    </p>
+                    <p>
+                        Tanto quanto sabemos, apenas crianças não vacinadas foram afetadas (embora quatro dos pacientes tivessem o estado de vacinação "desconhecido").<br>
+                        De acordo com o CDC, a taxa de vacinação contra o sarampo está em declínio constante desde o início da pandemia de Covid-19, tanto nos EUA quanto no resto do mundo.
+                 
+                    </p>
+                    <p>
+                        De acordo com Jennifer Heath, coordenadora do programa de imunizações do Departamento de Saúde de Minnesota, o vírus do sarampo é tão contagioso que "mesmo uma pequena queda na taxa de cobertura de imunização significa que há milhares de crianças que podem ficar vulneráveis à doença".<br>
+                        Segundo especialistas, pode haver mais surtos nos próximos anos em áreas do mundo com cobertura vacinal inferior a 95%.
+                    </p>
+                </div>
+
+                <p>
+                  <h1>Escarlatina</h1><br>
+                  Esta infecção contagiosa é causada pelo estreptococo A e afeta principalmente crianças pequenas.<br>
+                  Pode causar sintomas semelhantes aos da gripe, como febre alta, dor de garganta e gânglios inchados.<br>
+                  Muitas vezes, também causa uma camada esbranquiçada na língua, que os médicos costumam usar para diagnosticar a infecção.
+                </p>
+
+                <p>
+                    Uma doença que normalmente associamos ao passado, a escarlatina voltou em 2022 e matou pelo menos 25 crianças no Reino Unido.<br>
+                    De acordo com os Centros de Controle e Prevenção de Doenças (CDC), o número de infecções por estreptococo A também disparou nos EUA.<br>
+                    Em 2023, no Brasil, os números aumentaram consideravelmente e preocuparam a população. O Estado de São Paulo, por exemplo, registrou 31 surtos da doença de janeiro até o início de novembro de 2023, sem nenhum caso de óbito.<br>
+                    O número é muito maior que o registrado em anos anteriores. Os dados são da Secretaria da Saúde. Contudo, em Minas Gerais foram notificadas mortes de criança.
+                </p>
+
+                <p>
+                    Felizmente, a escarlatina é uma infecção bacteriana, o que significa que pode ser tratada com vários antibióticos diferentes.<br>
+                    Para evitar a propagação da escarlatina, é importante lavar as mãos frequentemente com água e sabão, usar lenços para prender os germes da tosse e espirros e jogar fora os lenços usados o mais rápido possível.
+                </p>
+
+                <div class="galeria-noticia">
+                    <div class="foto-galeria">
+                        <img src="Imagens\doenca3.jpg"alt="labu">
+                    </div>
+                    <div class="foto-galeria">
+                        <img src="Imagens\doenca4.jpg" alt="labu">
+                    </div>
+                </div>
+
+                <p>
+                    <h1>Várias DSTs</h1><br>
+                    Também houve um claro ressurgimento de DSTs (Doenças S-xualmente Transmissíveis) desde o início da pandemia de Covid-19.<br>
+                    Países com boa visibilidade nas taxas de transmissão de DSTs, como Estados Unidos e Canadá, relataram aumento de pelo menos três DSTs: sífilis, gonorréia e clamídia.<br>
+                    Relatórios de outras regiões do mundo também mostraram aumento de casos de sífilis congênita e sífilis.
+                </p>
+
+                <p>
+                    Segundo a OMS, a principal razão para o ressurgimento das ISTs é que, durante a pandemia, muitos países tiveram baixa cobertura de serviços preventivos, de testagem e tratamento para infecções sexualmente transmissíveis.<br>
+                    Aparentemente também houve o surgimento de ISTs não clássicas, como a hepatite A, pelo mesmo motivo.
+                </p>
+
+                <p>
+                    Em resposta a esses surtos, a OMS está pedindo aos governos que aumentem o financiamento para serviços de IST (Infecções Sexualmente Transmissíveis) e concentrem seus esforços na ampliação dos serviços de prevenção, teste e tratamento.<br>
+                    A OMS também pediu aos países que insistam contra a estigmatização das DSTs, culpa e vergonha, o que pode tornar ainda mais difícil acabar com os surtos.
+                </p>
+            </div>
+            
+            <a href="Index.html" class="botao-voltar">
+                <i class="fas fa-arrow-left"></i>
+                Voltar para a Página Principal
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2025 Trabalho Proz Educação. Todos os direitos reservados, Thaylon
+        </footer>
+    </div>
+</body>
+</html>

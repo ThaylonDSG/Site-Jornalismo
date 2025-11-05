@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pagina noticia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(#bb5151, #ffffff);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .inicial {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        .logo {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        .noticia-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+        .cabecalho-noticia {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FFDFFE;
+        }
+        .fonte-tempo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .fonte {
+            font-weight: bold;
+            color: #bb5151;
+        }
+        .titulo-principal {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .subtitulo {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+        .imagem-destaque {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .imagem-destaque img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .legenda-imagem {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .conteudo-noticia {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        .conteudo-noticia p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .destaque-texto {
+            background: linear-gradient(135deg, #FFDFFE, #e6c6e5);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #bb5151;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .galeria-noticia {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .foto-galeria {
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .foto-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .foto-galeria:hover img {
+            transform: scale(1.05);
+        }
+        .botao-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #bb5151, #a04242);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(187, 81, 81, 0.3);
+        }
+        .botao-voltar:hover {
+            transform: translateY(-3px);
+            color: white;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+            background: rgba(187, 81, 81, 0.9);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .noticia-container {
+                padding: 25px;
+            }
+            
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            
+            .imagem-destaque {
+                height: 300px;
+            }
+            
+            .galeria-noticia {
+                grid-template-columns: 1fr;
+            }
+            
+            .foto-galeria {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+       
+        <div class="inicial">
+            <a href="index.html">
+                <img src="Imagens\fn.png" alt="FN Jornal" class="logo">
+            </a>
+        </div>
+
+        <div class="noticia-container">
+            
+            <div class="cabecalho-noticia">
+                <div class="fonte-tempo">
+                    <span class="fonte">FN Jornal</span>
+                    <span>•</span>
+                    <span class="tempo">3 de Outubro, 2025</span>
+                    <span>•</span>
+                    <span class="categoria">curiosidade</span>
+                </div>
+                <h1 class="titulo-principal">
+                    O que significa quando o cachorro dorme encostado no tutor e como isso influencia na saúde mental de ambos
+                </h1>
+                <h2 class="subtitulo">
+                    Já reparou que, na maioria das vezes, o seu cachorro dorme encostado em você? Este hábito canino é relativamente comum, mas também possui um significado por trás e pode contribuir bastante para a saúde mental do cachorro e do tutor. 
+                </h2>
+            </div>
+
+            <div class="imagem-destaque">
+                <img src="Imagens\cachorro2.jpeg">
+                <div class="legenda-imagem">crianças não deveriam fazer, mas são normais hoje em dia</div>
+            </div>
+
+            <div class="conteudo-noticia">
+                <p>
+                    Ao MinhaVida, Mônica Resende, psicóloga do grupo Mantevida, revela o porquê dos cachorros dormirem encostados no tutor.<br>
+                    “Isso é um forte indicativo de vínculo emocional, confiança e segurança. Cães são animais sociais e, no ambiente natural, dormem próximos uns dos outros como forma de proteção e afeto. Quando esse comportamento acontece com o tutor, o cão está expressando, de forma instintiva, que vê essa pessoa como parte da "matilha" dele, ou seja, alguém em quem confia profundamente. É uma forma de demonstrar amor e pertencimento”.
+                </p>
+
+                <p>
+                 Além disso, a produção de melatonina, hormônio responsável por regular o sono, pode ser prejudicada, afetando todo o ciclo biológico. Estudos indicam que a falta de sono adequado pode levar a uma redução na secreção do hormônio do crescimento, o que impacta diretamente no crescimento físico da criança. Além disso, há uma correlação entre a falta de sono e o desenvolvimento de transtornos emocionais, como ansiedade e depressão. 
+                </p>
+
+                <div class="destaque-texto">
+                    Segundo Barbara Krammer, especialista em pediatria, "a redução da secreção do hormônio do crescimento, que não é compensada durante o dia, diminuição da resposta ao hormônio do crescimento naturalmente produzido, maior risco de obesidade e de pressão alta, aceleração de puberdade em meninas, provavelmente por uma associação a obesidade, piora da memória, do controle emocional e da saúde mental, piora da altura em comparação a crianças que dormem melhor, aumento da gordura corporal".
+                </div>
+
+                <p>
+                    <h1>O contato com o cachorro faz bem para o humano?</h1><br>
+                    Faz, e muito! Conforme a especialista, o contato físico com o pet, especialmente o que ocorre quando eles estão descansando, estimula a liberação da ocitocina, conhecida como ‘hormônio do bem-estar’, que auxilia na redução do estresse e da ansiedade.
+                </p>
+
+                <p>
+                   “Além disso, para pessoas que vivem sozinhas, que estão passando por fases difíceis emocionalmente ou que enfrentam quadros de depressão, esse tipo de interação pode proporcionar conforto emocional, sensação de companhia e acolhimento. É uma relação afetiva que, quando bem equilibrada, contribui significativamente para o bem-estar mental”, afirma a psicóloga. 
+                </p>
+
+                <div class="galeria-noticia">
+                    <div class="foto-galeria">
+                        <img src="Imagens\cachorro3.jpg"alt="labu">
+                    </div>
+                    <div class="foto-galeria">
+                        <img src="Imagens\cachorro4.jpg" alt="labu">
+                    </div>
+                </div>
+
+                <p>
+                  <h1>Quando o contato com os pets pode ser perigoso?</h1><br>
+                  Embora seja benéfico para o bem-estar humano, existem situações em que o contato físico com os cachorros merecem atenção. Pessoas com alergias respiratórias ou distúrbios do sono, por exemplo, precisam evitar dormir com os pets para prevenir o agravamento do quadro. 
+
+                </p>
+
+                <p>
+                    “Também é importante observar o comportamento do próprio cão, se ele começa a desenvolver comportamentos possessivos em relação à cama ou ao tutor, pode ser um sinal de que há um desequilíbrio emocional ou falta de limites. Além disso, filhotes em fase de adestramento devem aprender a ter seu próprio espaço para dormir, o que ajuda no processo de autonomia e rotina”. 
+                </p>
+
+                <p>
+                    Mônica também destaca que a higiene é outro ponto essencial. A especialista explica que, para dormir com o pet com o mínimo de segurança, o cão precisa estar com a saúde em dia, com as vacinas atualizadas e com os cuidados de limpeza necessários. 
+                </p>
+            </div>
+            
+            <a href="Index.html" class="botao-voltar">
+                <i class="fas fa-arrow-left"></i>
+                Voltar para a Página Principal
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2025 Trabalho Proz Educação. Todos os direitos reservados, Thaylon
+        </footer>
+    </div>
+</body>
+</html>

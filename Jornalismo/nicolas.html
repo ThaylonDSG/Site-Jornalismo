@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pagina noticia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(#bb5151, #ffffff);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .inicial {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        .logo {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        .noticia-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+        .cabecalho-noticia {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FFDFFE;
+        }
+        .fonte-tempo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .fonte {
+            font-weight: bold;
+            color: #bb5151;
+        }
+        .titulo-principal {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .subtitulo {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+        .imagem-destaque {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .imagem-destaque img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .legenda-imagem {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .conteudo-noticia {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        .conteudo-noticia p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .destaque-texto {
+            background: linear-gradient(135deg, #FFDFFE, #e6c6e5);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #bb5151;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .galeria-noticia {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .foto-galeria {
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .foto-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .foto-galeria:hover img {
+            transform: scale(1.05);
+        }
+        .botao-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #bb5151, #a04242);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(187, 81, 81, 0.3);
+        }
+        .botao-voltar:hover {
+            transform: translateY(-3px);
+            color: white;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+            background: rgba(187, 81, 81, 0.9);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .noticia-container {
+                padding: 25px;
+            }
+            
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            
+            .imagem-destaque {
+                height: 300px;
+            }
+            
+            .galeria-noticia {
+                grid-template-columns: 1fr;
+            }
+            
+            .foto-galeria {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+       
+        <div class="inicial">
+            <a href="index.html">
+                <img src="Imagens\fn.png" alt="FN Jornal" class="logo">
+            </a>
+        </div>
+
+        <div class="noticia-container">
+            
+            <div class="cabecalho-noticia">
+                <div class="fonte-tempo">
+                    <span class="fonte">FN Jornal</span>
+                    <span>•</span>
+                    <span class="tempo">3 de Outubro, 2025</span>
+                    <span>•</span>
+                    <span class="categoria">Politica</span>
+                </div>
+                <h1 class="titulo-principal">
+                    PF: Assessor de Nikolas operava com empresa de fachada da Operação Rejeito
+                </h1>
+                <h2 class="subtitulo">
+                  A Operação Rejeito, deflagrada pela Polícia Federal, expôs um esquema que envolve diretamente Thiago Rodrigues de Faria, assessor jurídico do deputado federal Nikolas Ferreira (PL-MG).
+                </h2>
+            </div>
+
+            <div class="imagem-destaque">
+                <img src="Imagens\nikolas2.webp">
+                <div class="legenda-imagem">crianças não deveriam fazer, mas são normais hoje em dia</div>
+            </div>
+
+            <div class="conteudo-noticia">
+                <p>
+                    A Operação Rejeito, deflagrada pela Polícia Federal, expôs um esquema que envolve diretamente Thiago Rodrigues de Faria, assessor jurídico do deputado federal Nikolas Ferreira (PL-MG). Documentos da investigação apontam que ele participou de negociações com a Gmais Ambiental, empresa considerada de fachada e supostamente controlada pelo delegado da própria PF Rodrigo Teixeira e pelo lobista Gilberto Carvalho, ambos já presos e com vínculos políticos com o PL mineiro. Lotado no gabinete de Nikolas em Brasília, Rodrigues foi identificado como intermediário em um contrato de compra e venda de uma lavra minerária em Ouro Preto, no distrito de Rodrigo Silva, área de alto risco ambiental sob monitoramento do Ministério Público Federal (MPF).
+                </p>
+
+                <p>
+                 O contrato em questão foi assinado em janeiro de 2025 pela empresa Thiago Rodrigues Sociedade Individual de Advocacia, criada meses antes, em agosto de 2024. A negociação envolveu a Gmais Ambiental e a Topázio Imperial, detentora dos direitos sobre a lavra próxima à barragem Água Fria, considerada pelo MPF uma das sete de maior risco de rompimento do país, construída com os mesmos métodos que resultaram nos desastres de Mariana (2015) e Brumadinho (2019). Apesar de operar a partir de um endereço onde funciona uma clínica de estética em Belo Horizonte, a Gmais possuía procuração para representar a Topázio junto a órgãos ambientais, tentando viabilizar a exploração da lavra suspensa por decisão judicial. 
+                </p>
+
+                <div class="destaque-texto">
+                   A operação previa ganhos vultosos, estimados entre US$ 30 milhões e US$ 45 milhões, distribuídos em fatias de 25% para Thiago Rodrigues, 50% para a Gmais e 25% para o escritório Estabil Contabilidade. As provas reunidas pela PF mostram que o contrato foi redigido com a participação direta do assessor de Nikolas, que ainda criou em abril de 2024 um grupo de WhatsApp batizado de “Projeto Ferro”, usado para articular os termos do negócio com Gilberto Carvalho e outros envolvidos. Em conversas interceptadas, Rodrigues solicitava encontros com alguém identificado como “R”, que os investigadores acreditam ser Rodrigo Teixeira.
+                </div>
+
+                <p>
+                    O nome de Thiago Rodrigues aparece também em uma denúncia protocolada por Nikolas Ferreira contra a deputada Duda Salabert (PDT), acusando supostas irregularidades em sua campanha. Essa peça jurídica foi embasada em informações fornecidas pelo ex-deputado estadual João Alberto Paixão Lages, igualmente preso na mesma operação, e recebeu apoio direto de Teixeira e Carvalho. O último, inclusive, já atuou como assessor de Uner Augusto, suplente de Nikolas na Câmara Municipal de Belo Horizonte, e manteve relações estreitas com o PL, tendo tido o próprio Nikolas como cabo eleitoral quando disputou a presidência do Conselho Regional de Engenharia e Arquitetura de Minas Gerais (Crea-MG).
+                </p>
+
+                <div class="galeria-noticia">
+                    <div class="foto-galeria">
+                        <img src="Imagens\nikolas3.jpg"alt="labu">
+                    </div>
+                    <div class="foto-galeria">
+                        <img src="Imagens\nikolas4.webp" alt="labu">
+                    </div>
+                </div>
+
+                <p>
+                  Carvalho ainda desempenhou papel relevante na campanha municipal de 2024, assessorando a coronel Cláudia Romualdo, vice na chapa de Bruno Engler (PL). A PF o descreve como lobista com forte influência em instâncias legislativas e administrativas. Já Rodrigo Teixeira, ex-diretor do Serviço Geológico Brasileiro, é investigado por movimentações ocultas no setor de mineração, utilizando empresas de fachada para se aproximar de empresários suspeitos de crimes como corrupção, lavagem de dinheiro e associação criminosa.
+                </p>
+
+                <p>
+                  A Justiça determinou a suspensão das atividades da Gmais Ambiental, além do sequestro de bens e a quebra de sigilos. Embora Carvalho tenha sido sócio formal da empresa no passado, hoje a propriedade aparece em nome de seu marido, Luiz Fernando Vilela Leite. Em sua defesa pública, Nikolas Ferreira tentou se desvincular do escândalo, afirmando que a lavra citada é uma área disponível no mercado e que seu assessor, como advogado, teria autonomia para atuar em negócios privados. Segundo o deputado, não há qualquer relação sua com a transação investigada.
+                </p>
+
+                <p>
+                  Thiago Rodrigues, por sua vez, confirmou que recebeu a proposta para intermediar a venda, mas sustentou que sua atuação respeitou a legalidade e os limites de sua profissão. As investigações, no entanto, revelam um enredo em que a proximidade entre o assessor de Nikolas e os investigados da Operação Rejeito lança dúvidas sobre a linha que separa atividades privadas e conexões políticas, evidenciando um novo capítulo da promiscuidade entre interesses empresariais, redes de lobby e figuras da extrema direita brasileira.  
+                </p>
+            </div>
+            
+            <a href="Index.html" class="botao-voltar">
+                <i class="fas fa-arrow-left"></i>
+                Voltar para a Página Principal
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2025 Trabalho Proz Educação. Todos os direitos reservados, Thaylon
+        </footer>
+    </div>
+</body>
+</html>

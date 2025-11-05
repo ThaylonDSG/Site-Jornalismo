@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pagina noticia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(#bb5151, #ffffff);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .inicial {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        .logo {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        .noticia-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+        .cabecalho-noticia {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FFDFFE;
+        }
+        .fonte-tempo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .fonte {
+            font-weight: bold;
+            color: #bb5151;
+        }
+        .titulo-principal {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .subtitulo {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+        .imagem-destaque {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .imagem-destaque img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .legenda-imagem {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .conteudo-noticia {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        .conteudo-noticia p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .destaque-texto {
+            background: linear-gradient(135deg, #FFDFFE, #e6c6e5);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #bb5151;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .galeria-noticia {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .foto-galeria {
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .foto-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .foto-galeria:hover img {
+            transform: scale(1.05);
+        }
+        .botao-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #bb5151, #a04242);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(187, 81, 81, 0.3);
+        }
+        .botao-voltar:hover {
+            transform: translateY(-3px);
+            color: white;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+            background: rgba(187, 81, 81, 0.9);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .noticia-container {
+                padding: 25px;
+            }
+            
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            
+            .imagem-destaque {
+                height: 300px;
+            }
+            
+            .galeria-noticia {
+                grid-template-columns: 1fr;
+            }
+            
+            .foto-galeria {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+       
+        <div class="inicial">
+            <a href="index.html">
+                <img src="Imagens\fn.png" alt="FN Jornal" class="logo">
+            </a>
+        </div>
+
+        <div class="noticia-container">
+            
+            <div class="cabecalho-noticia">
+                <div class="fonte-tempo">
+                    <span class="fonte">FN Jornal</span>
+                    <span>•</span>
+                    <span class="tempo">3 de Outubro, 2025</span>
+                    <span>•</span>
+                    <span class="categoria">Receita</span>
+                </div>
+                <h1 class="titulo-principal">
+                    Como fazer uma maionese caseira segura e saborosa sem correr riscos desnecessários
+                </h1>
+                <h2 class="subtitulo">
+                    Explicamos como preparar e conservar sua maionese caseira para evitar problemas de saúde sem sacrificar o sabor autêntico desse molho clássico
+                </h2>
+            </div>
+
+            <div class="imagem-destaque">
+                <img src="Imagens\maionese2.jpg">
+                <div class="legenda-imagem">crianças não deveriam fazer, mas são normais hoje em dia</div>
+            </div>
+
+            <div class="conteudo-noticia">
+                <p>
+                    Não há nada como uma maionese caseira bem feita. Cremosa, com a quantidade certa de acidez, capaz de transformar uma salada russa, um sanduíche de lula ou ovos recheados em algo muito mais especial. Mas tão importante quanto dominar sua textura é saber como prepará-la com segurança. Porque, embora pareça inofensivo, esse molho pode se tornar um risco se não for preparado e conservado corretamente, especialmente quando chega o calor. 
+                </p>
+
+                <p>
+                  <h1>O risco dos ovos crus</h1><br>
+                  A receita tradicional começa com uma gema de ovo crua ou um ovo inteiro que é batido com óleo e um toque de ácido, como vinagre ou suco de limão. A mágica da emulsão acontece graças à lecitina da gema, que une ingredientes que normalmente não se misturam. Mas com essa mágica também vem o risco. Se o ovo não estiver em boas condições, a maionese pode se tornar um terreno fértil para a salmonela
+                </p>
+
+                <p>
+                    É por isso que a escolha do ovo é fundamental. É essencial que eles sejam muito frescos, com cascas intactas e sem vestígios visíveis de sujeira. Embora possa parecer o contrário, eles não devem ser lavados imediatamente antes do uso. A água pode permitir que qualquer bactéria na superfície penetre no interior, especialmente se houver rachaduras ou microfissuras invisíveis.
+                </p>
+
+                <p>
+                    <h1>O papel do ácido na receita</h1><br>
+                    Embora o vinagre ou o suco de limão possam parecer ingredientes secundários, sua função é essencial para a segurança dos alimentos. O ácido reduz o pH da mistura e cria um ambiente menos favorável ao crescimento bacteriano. Na verdade, é essa acidez que torna a maionese uma preparação mais segura do que muitos acreditam, desde que seja mantida bem refrigerada e consumida rapidamente.
+                </p>
+
+                <p>
+                    <h1>Gema ou ovo inteiro?</h1><br>
+                    Em um nível técnico, a gema de ovo é mais eficiente na emulsificação. Ela contém uma concentração maior de lecitina, o que favorece uma mistura estável e homogênea. Além disso, o resultado geralmente é mais espesso e cremoso. Também é possível usar ovos inteiros se for desejada uma textura mais leve e fluida, sempre respeitando as condições higiênicas e de preservação adequadas.
+                </p>
+
+                <div class="destaque-texto">
+                    <h1>Quanto tempo a maionese caseira realmente dura na geladeira?</h1><br>
+                    Ao contrário da maionese industrial, que incorpora conservantes, a maionese caseira tem um prazo de validade muito limitado. É mais seguro prepará-la imediatamente antes de servir e mantê-la fria se você for esperar alguns minutos. De acordo com o Egg Institute, ela não deve ser mantida por mais de oito horas na geladeira. Outras fontes, como a OCU (Organização de Consumidores e Usuários), estendem essa margem para 24 horas. Em todo caso, se não for consumido no mesmo dia, deve ser jogado fora. Reaproveitar as sobras do dia anterior pode parecer uma boa ideia, mas traz um risco desnecessário, especialmente no verão.
+                </div>
+
+                <p>
+                    <h1>O que acontece nos bares e restaurantes</h1><br>
+                    Nos estabelecimentos de bufê, as regras são claras. A maionese não pode ser feita com ovo cru. A lei torna obrigatório o uso de ovo pasteurizado na forma líquida ou em pó para garantir a segurança do produto. Essa precaução, que é obrigatória em restaurantes, também pode ser aplicada em casa, especialmente ao cozinhar para crianças pequenas, idosos, mulheres grávidas ou pessoas com sistema imunológico comprometido.
+                </p>
+
+                <div class="galeria-noticia">
+                    <div class="foto-galeria">
+                        <img src="Imagens\maionese3.jpg"alt="labu">
+                    </div>
+                    <div class="foto-galeria">
+                        <img src="Imagens\maionese4.jpg" alt="labu">
+                    </div>
+                </div>
+
+                <p>
+                  <h1>3 receitas para fazer sua própria maionese caseira.</h1> 
+                </p>
+
+                <p>
+                    <h1>Maionese caseira com azeite de oliva</h1><br>
+                    • 1 ovo<br>
+                    • 1 colher de sopa de suco de limão<br>
+                    • 100 ml de azeite de oliva extra virgem<br>
+                    • sal a gosto
+                </p>
+                <p>
+                   Passo a passo: Coloque o ovo, o suco de limão e o sal em uma jarra de liquidificador. Bata por alguns segundos até que os ingredientes estejam bem integrados. Adicione o azeite de oliva em um fio, pouco a pouco, enquanto continua batendo. Mantenha um ritmo constante para que a emulsão se forme corretamente. Pare quando a maionese estiver com a textura desejada. Sirva ou leve à geladeira imediatamente. 
+                </p>
+
+                <p>
+                   <h1>Maionese de mostarda caseira</h1><br> 
+                   • 1 ovo<br>
+                   • 1 colher de chá de vinagre<br>
+                   • 1 colher de sopa de mostarda<br>
+                   • sal a gosto<br>
+                   • 250 ml de óleo de girassol
+                </p>
+                <p>
+                   <h1>Maionese com ovo cozido e sem óleo</h1><br> 
+                   • 3 ovos<br>
+                   •  colheres de sopa de iogurte grego<br>
+                   • 1 colher de sopa de mostarda<br>
+                   • 1 colher de sopa de vinagre de vinho<br>
+                   • sal<br>
+                   • pimenta
+                </p>
+
+                <p>
+                   <h1>E quanto a você?</h1><br> 
+                   Você costuma fazer maionese caseira em casa ou prefere a maionese do supermercado? Você tem uma receita infalível ou improvisa com o que tem à mão? Talvez você goste dela com um toque de limão, ou talvez prefira o clássico vinagre e uma textura mais espessa.
+                </p>
+            </div>
+            
+            <a href="Index.html" class="botao-voltar">
+                <i class="fas fa-arrow-left"></i>
+                Voltar para a Página Principal
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2025 Trabalho Proz Educação. Todos os direitos reservados, Thaylon
+        </footer>
+    </div>
+</body>
+</html>

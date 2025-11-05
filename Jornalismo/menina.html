@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pagina noticia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(#bb5151, #ffffff);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .inicial {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        .logo {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        .noticia-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+        .cabecalho-noticia {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FFDFFE;
+        }
+        .fonte-tempo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .fonte {
+            font-weight: bold;
+            color: #bb5151;
+        }
+        .titulo-principal {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .subtitulo {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+        .imagem-destaque {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .imagem-destaque img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .legenda-imagem {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .conteudo-noticia {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        .conteudo-noticia p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .destaque-texto {
+            background: linear-gradient(135deg, #FFDFFE, #e6c6e5);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #bb5151;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .galeria-noticia {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .foto-galeria {
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .foto-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .foto-galeria:hover img {
+            transform: scale(1.05);
+        }
+        .botao-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #bb5151, #a04242);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(187, 81, 81, 0.3);
+        }
+        .botao-voltar:hover {
+            transform: translateY(-3px);
+            color: white;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+            background: rgba(187, 81, 81, 0.9);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .noticia-container {
+                padding: 25px;
+            }
+            
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            
+            .imagem-destaque {
+                height: 300px;
+            }
+            
+            .galeria-noticia {
+                grid-template-columns: 1fr;
+            }
+            
+            .foto-galeria {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+       
+        <div class="inicial">
+            <a href="index.html">
+                <img src="Imagens\fn.png" alt="FN Jornal" class="logo">
+            </a>
+        </div>
+
+        <div class="noticia-container">
+            
+            <div class="cabecalho-noticia">
+                <div class="fonte-tempo">
+                    <span class="fonte">FN Jornal</span>
+                    <span>•</span>
+                    <span class="tempo">3 de Outubro, 2025</span>
+                    <span>•</span>
+                    <span class="categoria">Policial</span>
+                </div>
+                <h1 class="titulo-principal">
+                    Adolescente de 14 anos morre após implante de silicone feito pelo padrasto e pai pede por justiça
+                </h1>
+                <h2 class="subtitulo">
+                   Adolescente de 14 anos morre após implante de silicone feito pelo padrasto e pai pede justiça
+                </h2>
+            </div>
+
+            <div class="imagem-destaque">
+                <img src="Imagens\menina3.jpg">
+                <div class="legenda-imagem">crianças não deveriam fazer, mas são normais hoje em dia</div>
+            </div>
+
+            <div class="conteudo-noticia">
+                <p>
+                    A adolescente Paloma Nicole Arellano Escobedo, de 14 anos, morreu em 20 de setembro, na cidade de Durango, no México, por complicações após cirurgias estéticas realizadas sem o consentimento do pai, Carlos Arellano. O procedimento foi feito pelo namorado da mãe, o cirurgião Víctor Manuel Rosales Galindo, em uma clínica da capital do estado.
+                </p>
+
+                <p>
+               Segundo os jornais El Heraldo de México e El Universal, Paloma foi submetida a implantes de silicone nos seios, além de lipoaspiração e lifting de glúteos, em 12 de setembro. Oito dias depois, sofreu uma parada cardiorrespiratória e não resistiu.
+                </p>
+
+                <div class="destaque-texto">
+                    O pai afirma que a morte foi registrada de forma irregular no atestado de óbito como “doença”, o que considera uma tentativa de encobrimento. “Exijo que todos os responsáveis sejam investigados: o médico, a mãe, o hospital, seus administradores e todos os que participaram desse encobrimento”, declarou ao Canal 12 de Durango.
+
+                    <p>
+                      Arellano contou que, antes da cirurgia, a mãe havia dito que a filha estava com covid-19 e seria levada a uma região montanhosa para isolamento. Dias depois, ele foi informado de que Paloma estava internada em estado grave. Durante o velório, notou que o corpo da adolescente usava um sutiã cirúrgico e, com familiares, confirmou os implantes. “Tiramos fotos das cicatrizes e pedimos imediatamente uma autópsia”, disse.  
+                    </p>
+                </div>
+
+                <p>
+                   A mãe teria oferecido os procedimentos como presente antecipado de 15 anos para a filha e, segundo o pai, atuado como enfermeira durante a operação sem possuir registro profissional. Caso isso seja confirmado, ela pode responder por negligência e abuso de menor, crimes que preveem até 12 anos de prisão.
+                </p>
+
+                <div class="galeria-noticia">
+                    <div class="foto-galeria">
+                        <img src="Imagens\menina2.jpg"alt="labu">
+                    </div>
+                    <div class="foto-galeria">
+                        <img src="Imagens\menina4.jpg" alt="labu">
+                    </div>
+                </div>
+
+                <p>
+                  A Associação Mexicana de Cirurgia Plástica, Estética e Reconstrutiva (AMCPER) solicitou a suspensão provisória do médico. Já a presidente do México, Claudia Sheinbaum, afirmou que o governo vai acompanhar o caso. “Vamos buscar a família e ver como podemos ajudar”, declarou em coletiva.
+                </p>
+
+                <p>
+                  Enquanto aguarda o resultado da autópsia, o pai cobra responsabilização. “Quero justiça para a minha menina. Não quero que as coisas sejam deixadas assim. Quero que a verdade seja conhecida e que todos os responsáveis sejam responsabilizados”, afirmou ao El Heraldo de México.
+
+
+                </p>
+            </div>
+            
+            <a href="Index.html" class="botao-voltar">
+                <i class="fas fa-arrow-left"></i>
+                Voltar para a Página Principal
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2025 Trabalho Proz Educação. Todos os direitos reservados, Thaylon
+        </footer>
+    </div>
+</body>
+</html>

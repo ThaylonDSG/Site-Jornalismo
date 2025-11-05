@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pagina noticia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(#bb5151, #ffffff);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .inicial {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        .logo {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        .noticia-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+        .cabecalho-noticia {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FFDFFE;
+        }
+        .fonte-tempo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .fonte {
+            font-weight: bold;
+            color: #bb5151;
+        }
+        .titulo-principal {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .subtitulo {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+        .imagem-destaque {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .imagem-destaque img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .legenda-imagem {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .conteudo-noticia {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        .conteudo-noticia p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .destaque-texto {
+            background: linear-gradient(135deg, #FFDFFE, #e6c6e5);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #bb5151;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .galeria-noticia {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .foto-galeria {
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .foto-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .foto-galeria:hover img {
+            transform: scale(1.05);
+        }
+        .botao-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #bb5151, #a04242);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(187, 81, 81, 0.3);
+        }
+        .botao-voltar:hover {
+            transform: translateY(-3px);
+            color: white;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+            background: rgba(187, 81, 81, 0.9);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .noticia-container {
+                padding: 25px;
+            }
+            
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            
+            .imagem-destaque {
+                height: 300px;
+            }
+            
+            .galeria-noticia {
+                grid-template-columns: 1fr;
+            }
+            
+            .foto-galeria {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+       
+        <div class="inicial">
+            <a href="index.html">
+                <img src="Imagens\fn.png" alt="FN Jornal" class="logo">
+            </a>
+        </div>
+
+        <div class="noticia-container">
+            
+            <div class="cabecalho-noticia">
+                <div class="fonte-tempo">
+                    <span class="fonte">FN Jornal</span>
+                    <span>•</span>
+                    <span class="tempo">3 de Outubro, 2025</span>
+                    <span>•</span>
+                    <span class="categoria">Receitas</span>
+                </div>
+                <h1 class="titulo-principal">
+                    Bolinho de batata com queijo: crocância e cremosidade na medida certa
+                </h1>
+                <h2 class="subtitulo">
+                    Esse bolinho de batata com queijo tem tudo isso e ainda conta com a cremosidade e o sabor dos queijos provolone e catupiry.
+                </h2>
+            </div>
+
+            <div class="imagem-destaque">
+                <img src="Imagens\bolinho2.webp">
+                <div class="legenda-imagem">crianças não deveriam fazer, mas são normais hoje em dia</div>
+            </div>
+
+            <div class="conteudo-noticia">
+                <p>
+                    Nada como um salgadinho bem crocante e frito na hora para deixar um dia difícil um pouco mais gostoso, não é mesmo? Esse bolinho de batata com queijo tem tudo isso e ainda conta com a cremosidade e o sabor dos queijos provolone e catupiry.
+                </p>
+
+                <p>
+                 Com esses ingredientes, é impossível ficar ruim! Além do sabor delicioso, essa é uma receita bem simples de fazer em casa e pode render até 40 porções. Não perca a oportunidade de aprender esse aperitivo tão gostoso e fácil! 
+                </p>
+
+                <div class="destaque-texto">
+                    Bolinho de batata com queijo
+                </div>
+
+                <p>
+                    <h1>Ingredientes:<br></h1>
+                    • Bolinho de batata com queijo<br>
+                    • 3 xícaras (chá) de leite<br>
+                    • 1 xícara (chá) de água<br>
+                    • 4 colheres (sopa) de margarina<br>
+                    • 1/2 colher (sopa) de sal<br>
+                    • 2 xícaras (chá) de batata cozida e amassada<br>
+                    • 1/2 xícara (chá) de maisena<br>
+                    • 1 e 1/2 xícara (chá) de farinha de trigo<br>
+                    • Óleo para untar e fritar<br>
+                    • 2 ovos para empanar<br>
+                    • 2 xícaras (chá) de farinha de rosca para empanar
+                </div>
+                </p>
+
+                <div class="galeria-noticia">
+                    <div class="foto-galeria">
+                        <img src="C:\Users\thayl\OneDrive\Desktop\Jornalismo\Imagens\bolinho3.webp">\bolinho3.webp"alt="labu">
+                    </div>
+                    <div class="foto-galeria">
+                        <img src="Imagens\bolinho4.jpg" alt="labu">
+                    </div>
+                </div>
+
+                <p>
+                  <h1>Recheio:<br></h1>
+                  • 2 xícaras (chá) de queijo provolone ralado<br>
+                  • 2 xícaras (chá) de requeijão Catupiry®
+                </p>
+
+                <p>
+                    <h1>Modo de preparo:<br></h1>
+                    • Em uma panela grande, aqueça o leite e a água com a margarina e o sal.<br>
+                    • Cozinhe por 5 minutos em fogo médio ou até que comece a ferver.<br>
+                    • Adicione a batata cozida, a maisena e a farinha de trigo de uma só vez e misture com uma colher de pau até soltar do fundo da panela.<br>
+                    • Coloque em uma superfície untada e espere esfriar.<br>
+                    • Abra pequenas porções da massa na mão, recheie com a mistura de provolone com Catupiry® e feche modelando bolinhas.<br>
+                    • Passe pelos ovos batidos e depois passe pela farinha de rosca.<br>
+                    • Frite, aos poucos, em óleo quente até dourar.<br>
+                    • Escorra em papel absorvente e sirva em seguida.
+                </p>
+            </div>
+            
+            <a href="Index.html" class="botao-voltar">
+                <i class="fas fa-arrow-left"></i>
+                Voltar para a Página Principal
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2025 Trabalho Proz Educação. Todos os direitos reservados, Thaylon
+        </footer>
+    </div>
+</body>
+</html>

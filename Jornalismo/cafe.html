@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pagina noticia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(#bb5151, #ffffff);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .inicial {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        .logo {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        .noticia-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+        .cabecalho-noticia {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FFDFFE;
+        }
+        .fonte-tempo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .fonte {
+            font-weight: bold;
+            color: #bb5151;
+        }
+        .titulo-principal {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .subtitulo {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+        .imagem-destaque {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .imagem-destaque img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .legenda-imagem {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .conteudo-noticia {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        .conteudo-noticia p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .destaque-texto {
+            background: linear-gradient(135deg, #FFDFFE, #e6c6e5);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #bb5151;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .galeria-noticia {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .foto-galeria {
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .foto-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .foto-galeria:hover img {
+            transform: scale(1.05);
+        }
+        .botao-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #bb5151, #a04242);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(187, 81, 81, 0.3);
+        }
+        .botao-voltar:hover {
+            transform: translateY(-3px);
+            color: white;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+            background: rgba(187, 81, 81, 0.9);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .noticia-container {
+                padding: 25px;
+            }
+            
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            
+            .imagem-destaque {
+                height: 300px;
+            }
+            
+            .galeria-noticia {
+                grid-template-columns: 1fr;
+            }
+            
+            .foto-galeria {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+       
+        <div class="inicial">
+            <a href="index.html">
+                <img src="Imagens\fn.png" alt="FN Jornal" class="logo">
+            </a>
+        </div>
+
+        <div class="noticia-container">
+            
+            <div class="cabecalho-noticia">
+                <div class="fonte-tempo">
+                    <span class="fonte">FN Jornal</span>
+                    <span>•</span>
+                    <span class="tempo">3 de Outubro, 2025</span>
+                    <span>•</span>
+                    <span class="categoria">curiosidade</span>
+                </div>
+                <h1 class="titulo-principal">
+                    Pouca gente entende como a cafeína muda o cérebro e os efeitos da abstinência da substância
+                </h1>
+                <h2 class="subtitulo">
+                    A relação das pessoas com a cafeína é intensa.
+                </h2>
+            </div>
+
+            <div class="imagem-destaque">
+                <img src="Imagens\cafe4.jpg">
+                <div class="legenda-imagem">crianças não deveriam fazer, mas são normais hoje em dia</div>
+            </div>
+
+            <div class="conteudo-noticia">
+                <p>
+                    A relação das pessoas com a cafeína é intensa. Seja no café da manhã, depois do almoço ou para ajudar a manter o foco no trabalho, essa substância está profundamente enraizada no cotidiano de milhões de pessoas ao redor do mundo.<br>
+                    No entanto, poucos entendem realmente como a cafeína age no cérebro e por que a falta dela pode causar sintomas como dor de cabeça, fadiga e irritabilidade.
+                </p>
+
+                <p>
+                  <h1>Como a cafeína age no cérebro</h1><br>
+                  A cafeína é a substância psicoativa mais consumida no mundo. Seu efeito estimulante acontece porque ela bloqueia os receptores de adenosina, um neurotransmissor que promove a sensação de sonolência. Normalmente, ao longo do dia, a adenosina se acumula no cérebro, causando cansaço.<br>
+                  No entanto, ao ingerirmos cafeína, ela se liga a esses receptores, impedindo que a adenosina atue. Como resultado, há um aumento temporário da atenção, concentração e sensação de energia.<br>
+                  Além disso, a cafeína também estimula a liberação de dopamina, neurotransmissor ligado à sensação de prazer, o que explica por que muitas pessoas associam o consumo de café a um momento de bem-estar.<br>
+                  Esse mecanismo é semelhante ao de algumas drogas, embora com efeitos muito menos intensos.
+                </p>
+
+                <div class="destaque-texto">
+                  <h1>Por que você precisa de doses maiores ao longo do tempo?</h1><br>
+                  Se no começo uma xícara de café era suficiente para dar disposição, com o tempo, muitas pessoas percebem que precisam de mais cafeína para obter o mesmo efeito.<br>
+                  Isso acontece porque o cérebro, em resposta ao bloqueio dos receptores de adenosina, cria novos receptores. Esse fenômeno é chamado de tolerância.<br>
+                  Com mais receptores disponíveis, a mesma quantidade de cafeína se torna menos eficaz. O resultado? Muitas pessoas aumentam gradativamente o consumo de café ou outras bebidas com cafeína para continuar sentindo os mesmos efeitos.
+                </div>
+
+                <p>
+                  <h1>O que acontece quando você para de tomar cafeína?</h1><br>
+                  Quando um consumidor regular de cafeína reduz ou interrompe o consumo repentinamente, os receptores de adenosina, que estavam sendo bloqueados, ficam completamente livres para atuar.<br>
+                  Isso pode levar a um aumento brusco da sonolência e a outros sintomas de abstinência, como:<br>
+                  • Dor de cabeça intensa: resultado da dilatação dos vasos sanguíneos no cérebro, que estavam contraídos pela ação da cafeína<br>
+                  • Cansaço e fadiga: o corpo sente a ausência do estímulo artificial e precisa se reajustar ao seu estado natural<br>
+                  • Irritabilidade e alterações de humor: como a cafeína interfere na dopamina, sua ausência pode levar a pequenas oscilações no humor<br>
+                  • Dificuldade de concentração: sem o bloqueio da adenosina, o cérebro pode ficar mais lento temporariamente<br>
+                  Esses sintomas podem começar entre 12 e 24 horas após a última ingestão de cafeína e podem durar de dois a nove dias, dependendo do nível de consumo da pessoa.
+                </p>
+
+                <div class="galeria-noticia">
+                    <div class="foto-galeria">
+                        <img src="Imagens\cafe2.jpg"alt="labu">
+                    </div>
+                    <div class="foto-galeria">
+                        <img src="Imagens\cafe.webp" alt="labu">
+                    </div>
+                </div>
+
+                   <p>
+                  <h1>Cafeína vicia? Dependência física X vício real</h1><br>
+                  Muitos se perguntam se a cafeína pode ser considerada uma substância viciante. O conceito de vício envolve não apenas dependência física, mas também impactos negativos na vida social e no controle do consumo.<br>
+                  De acordo com a Associação Americana de Psiquiatria, a abstinência da cafeína é uma condição real, mas a substância não é classificada como viciante da mesma forma que drogas como nicotina ou álcool.<br>
+
+                </p>
+
+                <p>
+                  <h1>O vício verdadeiro inclui fatores como:</h1><br>
+                  • Perda de controle sobre o consumo<br>
+                  • Prejuízo na vida social ou profissional<br>
+                  • Continuidade do uso, mesmo com efeitos negativos severos
+                </p>
+
+                <p>
+                    Embora muitas pessoas sintam dificuldade em reduzir o consumo de cafeína, raramente isso leva a consequências graves o suficiente para ser classificado como um vício clínico
+                </p>
+
+                <p>
+                  <h1>Como reduzir o consumo de cafeína sem sofrer com a abstinência?<br></h1>
+                 Se você deseja diminuir a ingestão de cafeína, o ideal é fazer isso de forma gradual. Algumas estratégias incluem:<br>
+                 • Reduzir o consumo aos poucos: diminua a quantidade de café ou chá gradativamente ao longo de uma ou duas semanas<br>
+                 • Alternar com bebidas descafeinadas: misturar café comum com café descafeinado pode ajudar na transição<br>
+                 • Beber mais água: a hidratação adequada pode amenizar sintomas como dor de cabeça<br>
+                 • Melhorar o sono: dormir melhor pode reduzir a necessidade de estimulantes ao longo do dia<br>
+                 • Fazer exercícios físicos: a atividade física libera endorfinas, que ajudam a manter os níveis de energia naturalmente
+                </p>
+
+                <p>
+                    <h1>Conclusão: cafeína é aliada ou inimiga?</h1><br>
+                    A cafeína tem benefícios, como aumento da atenção e disposição, mas também pode causar tolerância e sintomas de abstinência.<br>
+                    A chave está no consumo equilibrado. Se você percebe que está dependente de várias doses diárias para funcionar, talvez seja o momento de reavaliar seus hábitos.    
+                </p>
+            </div>
+            
+            <a href="Index.html" class="botao-voltar">
+                <i class="fas fa-arrow-left"></i>
+                Voltar para a Página Principal
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2025 Trabalho Proz Educação. Todos os direitos reservados, Thaylon
+        </footer>
+    </div>
+</body>
+</html>

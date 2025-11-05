@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pagina noticia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(#bb5151, #ffffff);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .inicial {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        .logo {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        .noticia-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+        .cabecalho-noticia {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FFDFFE;
+        }
+        .fonte-tempo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .fonte {
+            font-weight: bold;
+            color: #bb5151;
+        }
+        .titulo-principal {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .subtitulo {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+        .imagem-destaque {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .imagem-destaque img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .legenda-imagem {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .conteudo-noticia {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        .conteudo-noticia p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .destaque-texto {
+            background: linear-gradient(135deg, #FFDFFE, #e6c6e5);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #bb5151;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .galeria-noticia {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .foto-galeria {
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .foto-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .foto-galeria:hover img {
+            transform: scale(1.05);
+        }
+        .botao-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #bb5151, #a04242);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(187, 81, 81, 0.3);
+        }
+        .botao-voltar:hover {
+            transform: translateY(-3px);
+            color: white;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+            background: rgba(187, 81, 81, 0.9);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .noticia-container {
+                padding: 25px;
+            }
+            
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            
+            .imagem-destaque {
+                height: 300px;
+            }
+            
+            .galeria-noticia {
+                grid-template-columns: 1fr;
+            }
+            
+            .foto-galeria {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+       
+        <div class="inicial">
+            <a href="index.html">
+                <img src="Imagens\fn.png" alt="FN Jornal" class="logo">
+            </a>
+        </div>
+
+        <div class="noticia-container">
+            
+            <div class="cabecalho-noticia">
+                <div class="fonte-tempo">
+                    <span class="fonte">FN Jornal</span>
+                    <span>•</span>
+                    <span class="tempo">3 de Outubro, 2025</span>
+                    <span>•</span>
+                    <span class="categoria">curiosidade</span>
+                </div>
+                <h1 class="titulo-principal">
+                    3 coisas que crianças não deveriam fazer, mas são normais hoje em dia
+                </h1>
+                <h2 class="subtitulo">
+                    É comum ver crianças praticando hábitos que, embora pareçam normais nos dias de hoje, acabam trazendo prejuízos para o desenvolvimento delas. 
+                    Com a rotina corrida, a influência da tecnologia e a facilidade de acesso a alimentos ultraprocessados, algumas práticas se tornaram “normais”, 
+                    mesmo não sendo recomendadas por especialistas. Veja quais são elas:
+                </h2>
+            </div>
+
+            <div class="imagem-destaque">
+                <img src="Imagens\crianca2.jpg">
+                <div class="legenda-imagem">crianças não deveriam fazer, mas são normais hoje em dia</div>
+            </div>
+
+            <div class="conteudo-noticia">
+                <p>
+                    1. Dormir tarde<br> 
+                    O sono é fundamental para o desenvolvimento infantil. Durante o sono profundo, o cérebro organiza memórias, libera hormônios de crescimento e regula o metabolismo. Crianças que dormem tarde podem apresentar dificuldades de aprendizado, maior irritabilidade e risco aumentado de sobrepeso. 
+
+                </p>
+
+                <p>
+                 Além disso, a produção de melatonina, hormônio responsável por regular o sono, pode ser prejudicada, afetando todo o ciclo biológico. Estudos indicam que a falta de sono adequado pode levar a uma redução na secreção do hormônio do crescimento, o que impacta diretamente no crescimento físico da criança. Além disso, há uma correlação entre a falta de sono e o desenvolvimento de transtornos emocionais, como ansiedade e depressão. 
+                </p>
+
+                <div class="destaque-texto">
+                    Segundo Barbara Krammer, especialista em pediatria, "a redução da secreção do hormônio do crescimento, que não é compensada durante o dia, diminuição da resposta ao hormônio do crescimento naturalmente produzido, maior risco de obesidade e de pressão alta, aceleração de puberdade em meninas, provavelmente por uma associação a obesidade, piora da memória, do controle emocional e da saúde mental, piora da altura em comparação a crianças que dormem melhor, aumento da gordura corporal".
+                </div>
+
+                <p>
+                    2. Usar maquiagem<br>
+                    Embora muitas maquiagens infantis sejam comercializadas como brinquedos, é importante saber que a maioria desses produtos contém substâncias como metais pesados (chumbo, mercúrio, alumínio) e conservantes que podem ser prejudiciais à saúde. O uso frequente pode levar a alergias, dermatites, alterações hormonais e até mesmo toxicidade neurológica em casos graves. <br>
+                    A médica Laura Serpa alerta que "determinados itens de beleza possuem metais pesados e substâncias químicas que podem cair na corrente sanguínea". Além disso, a pesquisa realizada pela Universidade Federal do ABC detectou níveis elevados de metais pesados em algumas maquiagens infantis, indicando riscos à saúde das crianças.
+                </p>
+
+                <div class="galeria-noticia">
+                    <div class="foto-galeria">
+                        <img src="Imagens\crianca3.jpg"alt="labu">
+                    </div>
+                    <div class="foto-galeria">
+                        <img src="Imagens\crianca4.jpeg" alt="labu">
+                    </div>
+                </div>
+
+                <p>
+                  3. Tomar refrigerante<br>
+                  O consumo de refrigerantes por crianças está associado a diversos problemas de saúde, como obesidade, cáries dentárias e distúrbios metabólicos. Estudos indicam que o alto consumo de bebidas açucaradas pode levar ao desenvolvimento precoce de fatores de risco cardiovascular. <br>
+                  Em um artigo anterior ao MinhaVida, a endopediatra Denise Ludovico, da ADJ Diabetes Brasil, destaca que "além do açúcar em grande quantidade, os refrigerantes contêm sódio e diversas substâncias artificiais que não fazem bem à nossa saúde". 
+                </p>
+
+                <p>
+                    Ela também alerta que "o consumo constante de bebidas artificialmente adoçadas confunde a habilidade natural do organismo de controlar o consumo de calorias, pois o corpo identifica que está com fome reunindo informações sobre o sabor doce do alimento e seu valor calórico"
+                </p>
+            </div>
+            
+            <a href="Index.html" class="botao-voltar">
+                <i class="fas fa-arrow-left"></i>
+                Voltar para a Página Principal
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2025 Trabalho Proz Educação. Todos os direitos reservados, Thaylon
+        </footer>
+    </div>
+</body>
+</html>

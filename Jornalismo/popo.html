@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pagina noticia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(#bb5151, #ffffff);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .inicial {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            border-radius: 0 0 20px 20px;
+        }
+        .logo {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        .noticia-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+        .cabecalho-noticia {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FFDFFE;
+        }
+        .fonte-tempo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        .fonte {
+            font-weight: bold;
+            color: #bb5151;
+        }
+        .titulo-principal {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .subtitulo {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+        .imagem-destaque {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .imagem-destaque img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .legenda-imagem {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .conteudo-noticia {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        .conteudo-noticia p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .destaque-texto {
+            background: linear-gradient(135deg, #FFDFFE, #e6c6e5);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #bb5151;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        .galeria-noticia {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .foto-galeria {
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .foto-galeria img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .foto-galeria:hover img {
+            transform: scale(1.05);
+        }
+        .botao-voltar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #bb5151, #a04242);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(187, 81, 81, 0.3);
+        }
+        .botao-voltar:hover {
+            transform: translateY(-3px);
+            color: white;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+            background: rgba(187, 81, 81, 0.9);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .noticia-container {
+                padding: 25px;
+            }
+            
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            
+            .imagem-destaque {
+                height: 300px;
+            }
+            
+            .galeria-noticia {
+                grid-template-columns: 1fr;
+            }
+            
+            .foto-galeria {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+       
+        <div class="inicial">
+            <a href="index.html">
+                <img src="Imagens\fn.png" alt="FN Jornal" class="logo">
+            </a>
+        </div>
+
+        <div class="noticia-container">
+            
+            <div class="cabecalho-noticia">
+                <div class="fonte-tempo">
+                    <span class="fonte">FN Jornal</span>
+                    <span>•</span>
+                    <span class="tempo">3 de Outubro, 2025</span>
+                    <span>•</span>
+                    <span class="categoria">Famosos</span>
+                </div>
+                <h1 class="titulo-principal">
+                    Wanderlei Silva vai processar filho de Popó por tentativa de homicídio
+                </h1>
+                <h2 class="subtitulo">
+                    A luta entre Wanderlei Silva x Acelino Popó Freitas ainda não acabou. 
+                </h2>
+            </div>
+
+            <div class="imagem-destaque">
+                <img src="Imagens\popo2.jpg">
+                <div class="legenda-imagem">crianças não deveriam fazer, mas são normais hoje em dia</div>
+            </div>
+
+            <div class="conteudo-noticia">
+                <p>
+                    A luta entre Wanderlei Silva x Acelino Popó Freitas ainda não acabou. Após a briga generalizada no final do Spaten Fight Night 2, na noite do último sábado (27), uma nova batalha pode acontecer fora do ringue. Isso porque Wand vai processar Rafael Freitas, filho de Popó, por tentativa de homicidio. A informação foi divulgada pelo advogado Claudio Dalledone.
+                </p>
+
+                <p>
+                 Dalledone, que é um dos maiores advogados criminalistas do Brasil e ex-parceiro de treinos de Wanderlei Silva, usou sua conta no Instagram para revelar as medidas legais que serão tomadas após as agressões sofridas pelo Cachorro Louco.
+                </p>
+
+                <p>
+                    “Estamos diante de uma lesão grave que pode evoluir para gravíssima. Considerando a forma como os fatos se deram, não se descarta a configuração de dolo eventual, caracterizando tentativa de homicídio”, afirmou o advogado (veja a declaração completa abaixo).
+                </p>
+
+                <p>
+                    O advogado não citou o nome de Rafael Freitas, filho de Popó, identificado como o autor das agressões, mas, devido a declaração ele deve ser o acusado no processo.
+                </p>
+
+                <div class="destaque-texto">
+                    <h1>Popó também pode ser processado</h1><br>
+                    Em entrevista ao site do canal Combate, Dalledone ainda reforçou que até mesmo Acelino Popó pode ser incluído no processo. Para ele, o lutador incentivou a confusão. O advogado lembra de um áudio de Popó enviado a Fabrício Werdum, parceiro de Wand, na sexta-feira (26) onde ele diz: 'Vai todo mundo apanhar em cima do ringue, vai todo mundo apanhar.
+
+                    <p>
+                      - O processo seria contra a pessoa que agrediu o Wanderlei (Rafael, filho de Popó), porque ele que agrediu e está identificado. Nós iremos também mover ações contra o Popó, por incentivar esse tipo de situação. Nós tivemos ali um incentivo dele já agravado com o vídeo anterior, com o áudio anterior ao Werdum: 'Vai todo mundo apanhar em cima do ringue, vai todo mundo apanhar'. Então, nitidamente ele estava insuflando aquela turma que acabou fazendo isso: 20 homens contra três homens. Covardemente, um homem de 50 anos caído no solo. Isso foi covarde, foi criminoso e nós não pouparemos judicialmente meios para dar a cada um o que é seu, e dar a cada um o que é seu é cadeia para esse moleque que deu esse soco covarde, que beira para mim até tentativa de homicídio, pela intenção que ele tinha ali", disse Claudio Dalledone.  
+                    </p>
+                </div>
+
+                <p>
+                    <h1>Wanderlei reclama de covardia em agressão no Spaten Fight Night</h1><br>
+                    Em uma vídeo publicado em sua conta no Instagram, Wanderlei Silva, sem citar o nome do filho de Popó, alega que estava tentando acalmar os animos na confusão quando recebeu dois socos, o primeiro pelas costas. Os ataques foram feitos por Rafael Freitas, filho de Acelino Popó Freitas.
+                </p>
+
+                <p>
+                  "Eu em momento nenhum agredi ninguém. Estava ali tentando separar e de repente tomei um soco na nunca, e depois tomei mais um soco no olho. Fui covardemente agredido. Como vocês podem ver meu olho está sangrando até agora. Estou com muita dor de cabeça. Achei uma atitude muito triste", disse Wanderlei Silva.
+                </p>
+
+                <div class="galeria-noticia">
+                    <div class="foto-galeria">
+                        <img src="Imagens\popo4.webp"alt="labu">
+                    </div>
+                    <div class="foto-galeria">
+                        <img src="Imagens\popo3.jpg" alt="labu">
+                    </div>
+                </div>
+
+                <p>
+                  <h1>Dalledone condena confusão, mas reforça críticas a equipe de Popó</h1><br>
+                  Claudio Dalledone ainda reforçou as criticas a equipe de Popó. Para o advogado, os parceiros de Acelino Popó foram os responsáveis pelo início da confusão.
+                </p>
+
+                <p>
+                    "Popó prometeu antes que todo mundo iria apanhar e cumpriu. Por intermédio de sua equipe, covarde e traicoeiramente nocautearam Wanderlei Silva. Criminosamente nocautearam Wanderlei Silva. Nós não estamos mais falando de luta. A luta aconteceu, o juiz com soberania disse que ele estava desclassicado. O pós-luta, quando entram dentro do ringue, e começam o confronto. Eles começaram, a equipe do Popó começou", completou.
+                </p>
+            </div>
+            
+            <a href="Index.html" class="botao-voltar">
+                <i class="fas fa-arrow-left"></i>
+                Voltar para a Página Principal
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2025 Trabalho Proz Educação. Todos os direitos reservados, Thaylon
+        </footer>
+    </div>
+</body>
+</html>
